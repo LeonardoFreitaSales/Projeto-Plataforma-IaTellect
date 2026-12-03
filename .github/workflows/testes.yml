@@ -13,7 +13,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python backend/tests/test_contencao.py
       - run: python backend/tests/test_permissoes.py
+
+  backup-windows:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --only-binary=:all: -r backend/requirements-sqlcipher.txt
+      - run: python -B backend/tests/test_backup_sqlcipher.py
 
   navegador:
     runs-on: ubuntu-latest

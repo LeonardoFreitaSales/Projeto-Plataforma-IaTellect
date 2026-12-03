@@ -27,7 +27,7 @@ sys.path.insert(0, str(ROOT))
 from app.context import Ctx
 from app.groq import reformular
 from app.routes.lia import FORA
-from app.config import FRONTEND_DIR, SCHEMA_FILE
+from app.config import COOKIE_NAME, FRONTEND_DIR, SCHEMA_FILE
 from server import HTTPError, require_role
 
 BASE = None
@@ -105,17 +105,37 @@ def testar_reformulacao():
     checa("Groq respeita a cota entre chamadas simultâneas", sum(aceitas), 10)
     pergunta = "Qual regra vale para a prova final?"
     ctx = SimpleNamespace(conn=None, body={"query": pergunta, "historico": "texto privado"})
-    with patch("app.groq.visible_policies", return_value=[]), patch("app.groq.LIA_GROQ_ENABLED", True), patch("app.groq.GROQ_API_KEY", "teste"), patch("app.groq.HTTPSConnection") as conectar:
+    with patch("app.groq.visible_policies", return_value=[]), patch("app.groq.LIA_GROQ_ENABLED", True), patch("app.groq.load_groq_key", return_value="teste"), patch("app.groq.HTTPSConnection") as conectar:
         conn = conectar.return_value
         resposta = conn.getresponse.return_value
         resposta.status = 200
         resposta.read.return_value = b'{"choices":[{"message":{"content":"prova final"}}]}'
-        checa("Groq sugere busca", reformular(ctx, {"id": "teste"}), {"query": "prova final"})
+        checa("Groq sugere busca", reformular(ctx, {"id": "teste", "role": "professor"}), {"query": "prova final"})
+        with sqlite3.connect(":memory:") as banco:
+            banco.execute("CREATE TABLE matriculas(studentId TEXT, status TEXT)")
+            ctx.conn = banco
+            for estado in ("pendente", "recusada"):
+                banco.execute("DELETE FROM matriculas")
+                banco.execute("INSERT INTO matriculas VALUES (?, ?)", ("aluno", estado))
+                try:
+                    reformular(ctx, {"id": "aluno", "role": "aluno"})
+                    checa("Groq barra matrícula " + estado, 200, 403)
+                except HTTPError as erro:
+                    checa("Groq barra matrícula " + estado, erro.status, 403)
+            checa("consulta não elegível não chama provedor", conn.request.call_count, 1)
+            banco.execute("UPDATE matriculas SET status = 'aprovada'")
+            with patch("app.groq.limite_total", RateLimiter(0, 60)):
+                try:
+                    reformular(ctx, {"id": "aluno", "role": "aluno"})
+                    checa("cota coletiva da Groq", 200, 429)
+                except HTTPError as erro:
+                    checa("cota coletiva da Groq", erro.status, 429)
+            checa("cota global bloqueia chamada externa", conn.request.call_count, 1)
         mensagens = json.loads(conn.request.call_args.args[2])["messages"]
         checa("Groq recebe apenas a pergunta e instruções", mensagens[1:], [{"role": "user", "content": pergunta}])
         ctx.body["query"] = "Qual a capital da França para minha prova?"
         try:
-            reformular(ctx, {"id": "teste"})
+            reformular(ctx, {"id": "teste", "role": "professor"})
             checa("Groq fora de escopo", 200, 400)
         except HTTPError as erro:
             checa("Groq fora de escopo", erro.status, 400)
@@ -123,13 +143,13 @@ def testar_reformulacao():
         ctx.body["query"] = pergunta
         resposta.read.return_value = b'{"choices":[]}'
         try:
-            reformular(ctx, {"id": "teste"})
+            reformular(ctx, {"id": "teste", "role": "professor"})
             checa("Groq rejeita resposta inesperada", 200, 503)
         except HTTPError as erro:
             checa("Groq rejeita resposta inesperada", erro.status, 503)
         resposta.status = 429
         try:
-            reformular(ctx, {"id": "teste"})
+            reformular(ctx, {"id": "teste", "role": "professor"})
             checa("Groq informa indisponibilidade", 200, 503)
         except HTTPError as erro:
             checa("Groq informa indisponibilidade", erro.status, 503)
@@ -273,6 +293,15 @@ def main():
         checa("professor da turma lista alunos", [e["studentName"] for e in en], ["Maria Souza"])
         checa("professor B nao lista alunos -> 403", pb.req("GET", f"/api/turmas/{t['id']}/enrollments")[0], 403)
         checa("professor B nao aprova -> 403", pb.req("PUT", f"/api/matriculas/{en[0]['id']}", {"status": "aprovada"})[0], 403)
+        alvo = f"/api/alunos/{en[0]['studentId']}/password"
+        for estado in ("pendente", "recusada", "aprovada"):
+            if estado != "pendente":
+                checa("prepara vínculo " + estado, pa.req("PUT", f"/api/matriculas/{en[0]['id']}", {"status": estado})[0], 200)
+            checa("professor não troca senha com matrícula " + estado,
+                  pa.req("PUT", alvo, {"password": "alternativa-ficticia"})[0], 403)
+            checa("sessão do aluno preservada: " + estado, al.req("GET", "/api/me")[0], 200)
+            checa("senha original preservada: " + estado, Cliente("controle").req(
+                "POST", "/api/auth/login", {"name": "Maria Souza", "password": "senha-aluna-1"})[0], 200)
         checa("professor A aprova", pa.req("PUT", f"/api/matriculas/{en[0]['id']}", {"status": "aprovada"})[0], 200)
         checa("status invalido -> 400", pa.req("PUT", f"/api/matriculas/{en[0]['id']}", {"status": "x"})[0], 400)
 
@@ -316,7 +345,7 @@ def main():
         checa("aluno nao redefine senha -> 403", al.req("PUT", f"/api/users/{a['id']}/password", {"password": "12345678"})[0], 403)
         checa("professor nao redefine senha -> 403", pa.req("PUT", f"/api/users/{b['id']}/password", {"password": "12345678"})[0], 403)
         forjado = Cliente("forjado")
-        forjado.cookie = "plataforma_v4_sessao=token-que-nao-existe"
+        forjado.cookie = f"{COOKIE_NAME}=token-que-nao-existe"
         checa("sessao invalida -> 401", forjado.req("GET", "/api/me")[0], 401)
         con = sqlite3.connect(Path(tmp) / "Banco de Dados SQLite.db", timeout=10)
         admin_id = con.execute("SELECT id FROM users WHERE role = 'admin'").fetchone()[0]
@@ -325,7 +354,16 @@ def main():
         con.commit()
         con.close()
         expirado = Cliente("expirado")
-        expirado.cookie = "plataforma_v4_sessao=token-expirado"
+        expirado.cookie = f"{COOKIE_NAME}=token-expirado"
+        con = sqlite3.connect(Path(tmp) / "Banco de Dados SQLite.db")
+        con.execute("UPDATE sessions SET expiresAt = ? WHERE tokenHash = ?",
+                    ("2099-01-01", hashlib.sha256(b"token-expirado").hexdigest()))
+        con.commit()
+        checa("controle positivo: mesmo cookie válido", expirado.req("GET", "/api/me")[0], 200)
+        con.execute("UPDATE sessions SET expiresAt = ? WHERE tokenHash = ?",
+                    ("2000-01-02", hashlib.sha256(b"token-expirado").hexdigest()))
+        con.commit()
+        con.close()
         checa("sessao expirada -> 401", expirado.req("GET", "/api/me")[0], 401)
 
         # --- 3b: conta antiga sem senha, definir senha do aluno e histórico restrito ---
@@ -343,13 +381,15 @@ def main():
         con.execute("INSERT INTO sessions VALUES (?,?,?,?)", (hashlib.sha256(b"sessao-legada").hexdigest(), "aluno-antigo", "2026-01-01", "2099-01-01"))
         con.commit()
         con.close()
-        antigo.cookie = "plataforma_v4_sessao=sessao-legada"
+        antigo.cookie = f"{COOKIE_NAME}=sessao-legada"
         checa("sessao legada sem senha bloqueada", antigo.req("GET", "/api/me")[0], 401)
         checa("sessao legada nao acessa materias", antigo.req("GET", "/api/disciplines")[0], 401)
         checa("aluno nao define senha de aluno -> 403", al.req("PUT", "/api/alunos/aluno-antigo/password", {"password": "12345678"})[0], 403)
-        checa("professor sem relacao com a turma nao define senha -> 404", pb.req("PUT", "/api/alunos/aluno-antigo/password", {"password": "12345678"})[0], 404)
-        checa("senha curta -> 400", pa.req("PUT", "/api/alunos/aluno-antigo/password", {"password": "123"})[0], 400)
-        checa("professor da turma define senha do aluno", pa.req("PUT", "/api/alunos/aluno-antigo/password", {"password": "senha-do-joao-1"})[0], 200)
+        checa("professor sem relacao com a turma nao define senha -> 403", pb.req("PUT", "/api/alunos/aluno-antigo/password", {"password": "12345678"})[0], 403)
+        checa("senha curta -> 400", adm.req("PUT", "/api/alunos/aluno-antigo/password", {"password": "123"})[0], 400)
+        checa("sem sessão não redefine senha de aluno", anon.req("PUT", "/api/alunos/aluno-antigo/password", {"password": "teste-ficticio"})[0], 401)
+        checa("professor da turma sem reset global", pa.req("PUT", "/api/alunos/aluno-antigo/password", {"password": "teste-ficticio"})[0], 403)
+        checa("admin inicia conta antiga", adm.req("PUT", "/api/alunos/aluno-antigo/password", {"password": "senha-do-joao-1"})[0], 200)
         checa("sessao antiga do aluno e encerrada", antigo.req("GET", "/api/me")[0], 401)
         checa("aluno com senha definida nao entra so com o nome -> 401", Cliente("antigo2").req("POST", "/api/auth/login", {"name": "Joao Antigo"})[0], 401)
         checa("aluno entra com a senha definida", Cliente("antigo3").req("POST", "/api/auth/login", {"name": "Joao Antigo", "password": "senha-do-joao-1"})[0], 200)
@@ -358,9 +398,18 @@ def main():
         con.close()
         checa("admin define senha de aluno", adm.req("PUT", "/api/alunos/aluno-antigo/password", {"password": "senha-do-joao-2"})[0], 200)
         adm.req("POST", "/api/announcements", {"title": "Aviso", "message": "Teste"})
+        con = sqlite3.connect(Path(tmp) / "Banco de Dados SQLite.db")
+        for evento, escopo in (("antigo-sem-escopo", None), ("escopo-de-B", db["id"])):
+            # Mesmo nome visível a A, mas sem vínculo histórico comprovado com A.
+            con.execute("INSERT INTO history (id,action,entity,entityId,summary,createdAt,authorId,changes,scopeDisciplineId) VALUES (?, 'deleted','policy',?,'teste','2099',?,?,?)",
+                        (evento, evento, admin_id, json.dumps([{"field": "disciplineId", "from": da["name"]}]), escopo))
+        con.commit()
+        con.close()
         ids_a = {h["entityId"] for h in pa.req("GET", "/api/history?limit=500")[1]}
         ids_b = {h["entityId"] for h in pb.req("GET", "/api/history?limit=500")[1]}
         ids_adm = {h["entityId"] for h in adm.req("GET", "/api/history?limit=500")[1]}
+        checa("nome repetido não libera histórico de outra disciplina", ids_a.isdisjoint({"antigo-sem-escopo", "escopo-de-B"}), True)
+        checa("escopo imutável preserva histórico do professor B", "escopo-de-B" in ids_b, True)
         checa("historico do professor A tem a propria materia", da["id"] in ids_a, True)
         checa("historico do professor A nao tem materia do professor B", db["id"] not in ids_a, True)
         checa("historico do professor A nao tem cadastro de usuarios", a["id"] not in ids_a and b["id"] not in ids_a, True)
@@ -390,6 +439,20 @@ def main():
         checa("conta bloqueada nao se autodefine senha -> 401", ana.req("PUT", "/api/me/password", {"currentPassword": "", "newPassword": "12345678"})[0], 401)
         tentativas = [pb.req("PUT", "/api/me/password", {"currentPassword": "errada", "newPassword": "12345678"})[0] for _ in range(6)]
         checa("bloqueio apos varias senhas atuais erradas", tentativas[-1], 429)
+
+        # O autor é o admin: a visibilidade dos docentes depende exclusivamente do escopo.
+        nome_reutilizado = "Disciplina de regressão"
+        _, anterior = adm.req("POST", "/api/disciplines", {"name": nome_reutilizado, "ownerId": a["id"]})
+        _, regra = adm.req("POST", "/api/policies", {**pol, "disciplineId": anterior["id"]})
+        def ve_evento(cliente):
+            status, eventos = cliente.req("GET", "/api/history")
+            return status == 200 and any(ev["entityId"] == regra["id"] for ev in eventos)
+        checa("professor da disciplina vê evento da política", ve_evento(pa), True)
+        checa("remove política para testar escopo histórico", adm.req("DELETE", "/api/policies/" + regra["id"])[0], 200)
+        checa("renomeia a disciplina original", adm.req("PATCH", "/api/disciplines/" + anterior["id"], {"name": "Nome atualizado"})[0], 200)
+        checa("reutiliza o nome com outro docente", adm.req("POST", "/api/disciplines", {"name": nome_reutilizado, "ownerId": b["id"]})[0], 201)
+        checa("histórico acompanha ID após renomeação", ve_evento(pa), True)
+        checa("reutilizar nome não transfere o histórico", ve_evento(pb), False)
 
         checa("admin exclui turma", adm.req("DELETE", f"/api/turmas/{t['id']}")[0], 200)
         con = sqlite3.connect(Path(tmp) / "Banco de Dados SQLite.db")

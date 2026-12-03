@@ -1,6 +1,6 @@
 # Dados e retenção na instalação local
 
-O SQLite da instalação registra nomes de acesso, perfis, verificadores de senha, matrículas, vínculos de turmas, políticas de disciplinas, comunicados, histórico de alterações e anotações privadas de professores. O servidor usa o endereço de origem para limitar tentativas de acesso. Um cookie identifica a sessão do navegador. O arquivo de senha inicial, quando gerado, exige proteção até a troca da senha.
+O SQLite da instalação registra nomes de acesso, perfis, verificadores de senha, matrículas, vínculos de turmas, políticas de disciplinas, comunicados, histórico de alterações e anotações privadas de professores. O servidor usa o endereço de origem para limitar tentativas de acesso. Um cookie identifica a sessão do navegador. Esta versão pede a senha inicial no terminal; instalações antigas podem ter uma cópia legível que exige proteção.
 
 Os perfis controlam a visibilidade. Estudantes consultam matérias após a aprovação da matrícula. Professores administram as turmas autorizadas e consultam suas próprias anotações. Quem tem acesso direto ao banco ou a seus backups também pode ler esses registros.
 

@@ -1,6 +1,5 @@
 from app.audit import log
 from app.permissions import require_role
-from app.routes.turmas import manages_student
 from app.security import check_new_password, hash_password
 from app.utils import HTTPError, NOT_FOUND, bad, key_of, new_id, norm_name, now_iso, text
 
@@ -42,11 +41,11 @@ def users(ctx, user, ident, sub):
 def aluno_password(ctx, user, student_id):
     """Define a senha de um aluno (contas antigas sem senha ou senha esquecida). Encerra as sessões dele."""
     conn = ctx.conn
-    require_role(user, "professor", "admin")
-    if not manages_student(conn, user, student_id):
-        raise HTTPError(404, "Aluno não encontrado nas suas turmas.")
+    require_role(user, "admin")
+    student = conn.execute("SELECT name FROM users WHERE id = ? AND role = 'aluno'", (student_id,)).fetchone()
+    if student is None:
+        raise HTTPError(404, "Aluno não encontrado.")
     check_new_password(ctx.body.get("password"))
-    student = conn.execute("SELECT name FROM users WHERE id = ?", (student_id,)).fetchone()
     conn.execute("UPDATE users SET passwordHash = ?, updatedAt = ? WHERE id = ?",
                  (hash_password(ctx.body["password"]), now_iso(), student_id))
     conn.execute("DELETE FROM sessions WHERE userId = ?", (student_id,))

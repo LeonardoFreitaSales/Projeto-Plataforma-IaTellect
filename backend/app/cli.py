@@ -13,8 +13,7 @@ Variaveis de ambiente (todas opcionais):
   HOST             endereco de escuta (padrao 127.0.0.1)
   ADMIN_NAME       nome do administrador criado na 1a execucao (padrao admin)
   ADMIN_PASSWORD   senha do administrador na 1a execucao (minimo 8 caracteres).
-                   Se faltar, uma senha aleatoria e gerada e gravada em
-                   data/senha_admin_inicial.txt
+                   Se faltar, a senha é solicitada sem eco no terminal.
   COOKIE_SECURE    1 quando o site usa HTTPS (cookie so trafega por HTTPS)
   TRUST_PROXY      1 quando ha proxy reverso confiavel (usa X-Forwarded-For)
   TRUSTED_PROXY_IPS  enderecos IP dos proxies autorizados, separados por virgula

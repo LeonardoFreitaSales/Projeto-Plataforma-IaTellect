@@ -179,3 +179,25 @@ As mudanças entraram na `main` pelo [PR #11](https://github.com/LeonardoFreitaS
 ## Consulta de políticas sobre faltas (PR #24)
 
 - 8d2a590 — A Lia passou a distinguir perguntas sobre regras de faltas e presença de pedidos de registros pessoais de frequência.
+
+
+## 02/12/2026 — Contenção na instalação local do Windows
+
+- O ZIP com o banco e o arquivo de senha inicial foi retirado da pasta de distribuição e transferido para quarentena privada. O SHA-256 foi conferido antes e depois da transferência.
+- O pacote de código foi gerado a partir do commit `2a04867`. Os 118 arquivos do ZIP correspondem à árvore versionada. A verificação confirmou a integridade do pacote e a presença de apenas `data/.gitkeep` na pasta de dados.
+- As permissões originais foram salvas antes de restringir a quarentena e os dados locais à conta de execução, ao SYSTEM e ao grupo Administradores. A conta de execução conseguiu criar, ler e remover um arquivo temporário em `data`.
+- Até a correção do modo de teste, usar exclusivamente o executor oficial: `python -B backend/tests/test_permissoes.py`. Ele fornece um diretório temporário explícito, escuta apenas no notebook e desativa a Groq real. Nesta execução, as 152 verificações passaram. Iniciar manualmente com apenas `TEST_MODE=1` ainda pode selecionar o banco da instalação.
+
+## Groq no Windows — credencial local protegida
+
+- A chave da Groq passa a ser cadastrada manualmente no Gerenciador de Credenciais do Windows. A integração usa a credencial da conta que inicia o servidor e dispensa a chave em variável de ambiente no Windows. O modo de teste não carrega a credencial.
+
+## 02/12/2026 — Proteção de dados e das APIs
+
+- A instalação protegida abre o banco com SQLCipher e usa uma chave própria no cofre do Windows. O utilitário de backup verifica uma cópia criptografada consistente. A instalação inicial pede a senha administrativa em terminal interativo; os dados de teste continuam isolados.
+- A API exige administrador para definir a senha de estudante. A autorização do histórico de políticas usa o ID da disciplina registrado no evento; registros legados sem escopo comprovável ficam restritos ao autor ou ao administrador.
+- A Groq exige matrícula aprovada para estudantes, aplica limites por usuário e por processo e consulta o cofre antes da chamada. Logs de erro inesperado omitem os detalhes da exceção. Testes cobrem os controles de sessão, autorização e cotas.
+
+- A distribuição ganhou verificação do ZIP contra o commit de referência. As regressões de contenção entram no fluxo de PR e cobrem pacotes fictícios e configurações inválidas antes da conexão ao banco, inclusive na redefinição administrativa.
+- A suíte de permissões verifica senha e sessão após tentativas negadas em matrículas pendentes, recusadas e aprovadas, além da reutilização real do nome de uma disciplina. O teste de navegador confere o nome com caracteres especiais e os controles disponíveis ao professor.
+- O teste de recuperação SQLCipher passa a rodar em um processo próprio com banco fictício. O workflow de PR inclui uma execução no Windows para verificar backup, restauração e recusa de leitura sem chave.

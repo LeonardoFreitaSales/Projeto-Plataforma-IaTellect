@@ -1,4 +1,4 @@
-import sqlite3
+from app.db import sqlite3
 from app.audit import log
 from app.context import public_user
 from app.permissions import turma_disciplines
@@ -104,7 +104,7 @@ def me_password(ctx, user):
     """Troca da própria senha: exige a senha atual e encerra as outras sessões do usuário."""
     conn, data = ctx.conn, ctx.body
     if not user["passwordHash"]:
-        raise bad("Sua conta ainda não tem senha. Peça a um professor da turma ou ao administrador para definir uma.")
+        raise bad("Sua conta ainda não tem senha. Peça ao administrador para definir uma.")
     limit_key = f"senha|{user['id']}"
     if LOGIN_BY_NAME.blocked(limit_key):
         raise HTTPError(429, "Muitas tentativas. Aguarde alguns minutos e tente de novo.")

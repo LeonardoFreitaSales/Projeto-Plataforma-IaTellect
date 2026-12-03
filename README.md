@@ -62,7 +62,7 @@ Protótipo de uma plataforma para organizar e consultar políticas acadêmicas s
 
 - A Lia consulta matérias, turmas e políticas visíveis ao perfil. Pergunte “Qual é a minha turma?” ou “Localize a matéria História”. Ao encontrar uma única matéria, a Lia passa a usá-la como contexto para perguntas como “E na prova final?”. O chat também oferece perguntas sugeridas e atalhos para as telas da plataforma.
 
-- A reformulação com a Groq é opcional. Para habilitá-la, configure `LIA_GROQ_ENABLED=1` e `GROQ_API_KEY` no ambiente do servidor. Quando uma consulta de política elegível fica sem resultado, a pessoa pode enviar aquela pergunta à Groq, revisar os termos sugeridos e pesquisar novamente.
+- A reformulação com a Groq é opcional. No Windows, abra o Gerenciador de Credenciais, selecione **Credenciais do Windows → Adicionar uma credencial genérica** e cadastre o endereço `IaTellect/Groq`, o usuário `Groq` e a chave no campo **Senha**. Na mesma conta do Windows, execute `$env:LIA_GROQ_ENABLED='1'` no PowerShell e inicie ou reinicie o servidor a partir desse terminal. A integração fica desligada em modo de teste ou quando a credencial está ausente. Em outros sistemas, injete `GROQ_API_KEY` com o gerenciador de segredos do servidor e habilite `LIA_GROQ_ENABLED=1`. Quando uma consulta de política elegível fica sem resultado, a pessoa pode enviar aquela pergunta à Groq, revisar os termos sugeridos e pesquisar novamente.
 
 - Oferece gestão de comunicados e histórico de operações.
 
@@ -123,7 +123,7 @@ cd backend
 
 Abra [a tela de acesso](http://127.0.0.1:3002/acesso.html). Também é possível iniciar com `python server.py` dentro de `backend/`.
 
-Na primeira execução, o administrador usa a senha de `ADMIN_PASSWORD` ou a senha gerada no arquivo local `data/senha_admin_inicial.txt`. Depois de entrar, altere a senha e apague esse arquivo.
+Na primeira execução, defina a senha do administrador no terminal (entrada oculta e confirmação). Para automação, injete `ADMIN_PASSWORD` por um gerenciador de segredos. Instalações protegidas com SQLCipher usam o procedimento em [Backup e recuperação](docs/tecnica/backup-e-recuperacao.md).
 
 <p align="center">
   <img src="docs/identidade-visual/assets/readme/divider.svg" alt="Separador visual entre as seções do README" width="1200">
@@ -143,7 +143,7 @@ Na primeira execução, o administrador usa a senha de `ADMIN_PASSWORD` ou a sen
 
 ### Login de estudante
 
-Na v4, o aluno entra com nome completo e senha. A aprovação da matrícula libera as disciplinas da turma. Para contas antigas sem senha, o administrador ou um professor autorizado pode usar **Definir senha**.
+Na v4, o aluno entra com nome completo e senha. A aprovação da matrícula libera as disciplinas da turma. Para contas antigas sem senha, o administrador pode usar **Definir senha**.
 
 <p align="center">
   <img src="docs/identidade-visual/assets/readme/divider.svg" alt="Separador visual entre as seções do README" width="1200">
@@ -184,7 +184,7 @@ As imagens registram o desenho original da [interface](frontend/) com dados de d
 backend/     Servidor Python, esquema SQLite e testes
 frontend/    Interface HTML, estilos, scripts e imagens
 docs/        Documentação técnica, identidade visual, backlog e referências
-data/        Banco local e senha inicial gerados na execução
+data/        Banco local e identificador da credencial nas instalações com SQLCipher
 archive/     Versões históricas para consulta
 ```
 
