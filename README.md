@@ -130,7 +130,7 @@ cd backend
 .\iniciar.bat
 ```
 
-Abra [a tela de acesso](http://127.0.0.1:3002/acesso.html). Também é possível iniciar com `python server.py` dentro de `backend/`.
+Abra [a apresentação do IaTellect](http://127.0.0.1:3002/) e clique em **Entrar**, ou vá direto para [a tela de acesso](http://127.0.0.1:3002/acesso.html). Também é possível iniciar com `python server.py` dentro de `backend/`.
 
 Na primeira execução, defina a senha do administrador no terminal (entrada oculta e confirmação). Para automação, injete `ADMIN_PASSWORD` por um gerenciador de segredos. Instalações protegidas com SQLCipher usam o procedimento em [Backup e recuperação](docs/tecnica/backup-e-recuperacao.md).
 

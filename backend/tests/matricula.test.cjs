@@ -53,6 +53,8 @@ test("matrícula pendente, aprovação pelo professor e consulta à política", 
   const aluno = await browser.newPage();
   const docente = await browser.newPage();
   await aluno.goto(origem);
+  await aluno.getByRole("heading", { level: 1, name: /Uso de IA/ }).waitFor();
+  await aluno.getByRole("link", { name: "Entrar", exact: true }).click();
   await aluno.locator("#register-tab").click();
   await aluno.locator("#register-name").fill(estudante);
   await aluno.locator("#register-class").selectOption({ label: "Turma piloto" });
@@ -70,7 +72,7 @@ test("matrícula pendente, aprovação pelo professor e consulta à política", 
   await aluno.locator("#chat-log .message").filter({ hasText: "Não encontrei uma política" }).waitFor();
   await aluno.locator("#assistant-close").click();
 
-  await docente.goto(origem);
+  await docente.goto(origem + "/acesso.html");
   await entrar(docente, professor);
   await docente.locator('[data-view="classes"]').click();
   await docente.locator('[data-action="section"]').click();
