@@ -1,4 +1,4 @@
-"""Registro do histórico de alteraçõess da plataforma."""
+"""Registro do histórico de alterações da plataforma."""
 import json
 
 from .config import HISTORY_LIMIT

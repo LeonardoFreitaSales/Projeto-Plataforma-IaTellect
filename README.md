@@ -114,6 +114,15 @@ O servidor usa módulos da biblioteca padrão do Python, incluindo `sqlite3`; n�
 
 [Guia para abrir a main e o piloto de testes no Windows (TXT)](docs/tecnica/como-acessar-piloto-e-main.txt)
 
+Para experimentar em um computador novo, instale Git e Python 3.12 e abra o PowerShell na pasta onde deseja guardar o projeto. Para testar o PR #26 enquanto está em revisão:
+
+```powershell
+git clone --branch fix/credencial-groq-windows https://github.com/LeonardoFreitaSales/Projeto-Plataforma-IaTellect.git
+cd Projeto-Plataforma-IaTellect
+```
+
+Após o merge, use o mesmo comando de clone sem a opção `--branch fix/credencial-groq-windows`. Cada colega terá sua própria instalação SQLite. Para a demonstração, use dados fictícios. O acesso local funciona sem chave da Groq. Na primeira execução, entre com o usuário `admin` e a senha que você escolher no terminal. Mantenha o terminal aberto enquanto usa o navegador.
+
 No Windows, a partir da raiz do repositório:
 
 ```powershell

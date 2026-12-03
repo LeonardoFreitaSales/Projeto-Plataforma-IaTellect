@@ -1,6 +1,7 @@
 """Gera uma cópia SQLCipher consistente da instalação Windows protegida."""
 import argparse
 import re
+import tempfile
 from contextlib import closing
 from pathlib import Path
 
@@ -16,15 +17,24 @@ def backup(destination):
     destination = destination.resolve()
     if destination.is_relative_to(DB_FILE.parent.parent):
         raise ValueError("Escolha uma pasta privada fora do repositório.")
-    target = destination / "banco.sqlcipher"
+    if destination.exists():
+        raise FileExistsError(destination)
+    with tempfile.TemporaryDirectory(dir=destination.parent, prefix=".iatellect-") as tmp:
+        pronta = Path(tmp) / "copia"
+        pronta.mkdir()
+        _exportar(pronta, read_windows_credential)
+        pronta.rename(destination)
+    return destination / "banco.sqlcipher"
+
+
+def _exportar(destination, read_windows_credential):
     key_id = KEY_ID_FILE.read_text(encoding="ascii").strip()
     with closing(connect()) as conn:
         key = read_windows_credential("IaTellect/SQLite/" + key_id)
         if not re.fullmatch(r"[a-f0-9]{64}", key):
             raise RuntimeError("Chave de backup indisponível.")
         key = "x'" + key + "'"
-        destination.mkdir(exist_ok=False)
-        partial = destination / "banco.incompleto"
+        partial = destination / "banco.sqlcipher"
         conn.execute("ATTACH DATABASE ? AS copia KEY ?", (str(partial), key))
         conn.execute("BEGIN")
         try:
@@ -43,8 +53,6 @@ def backup(destination):
                 or check.execute("PRAGMA foreign_key_check").fetchall()):
             raise RuntimeError("O backup não passou na verificação.")
     (destination / "banco.id").write_text(key_id + "\n", encoding="ascii")
-    partial.rename(target)
-    return target
 
 
 if __name__ == "__main__":

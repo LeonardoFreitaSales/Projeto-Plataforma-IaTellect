@@ -38,6 +38,9 @@ def professor_history_filter(conn, user):
         if entity == "discipline":
             return entity_id in discipline_ids
         if entity == "policy":
+            # Uma transferência pode incluir dados anteriores da disciplina de origem.
+            if item["action"] == "updated" and any(c.get("field") == "disciplineId" for c in item["changes"]):
+                return False
             return item.get("scopeDisciplineId") in discipline_ids
         if entity == "turma":
             return entity_id in turma_ids

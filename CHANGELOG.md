@@ -215,3 +215,5 @@ As mudanças entraram na `main` pelo [PR #11](https://github.com/LeonardoFreitaS
 - A suíte de permissões verifica senha e sessão após tentativas negadas em matrículas pendentes, recusadas e aprovadas, além da reutilização real do nome de uma disciplina. O teste de navegador confere o nome com caracteres especiais e os controles disponíveis ao professor.
 - O teste de recuperação SQLCipher passa a rodar em um processo próprio com banco fictício. O workflow de PR inclui uma execução no Windows para verificar backup, restauração e recusa de leitura sem chave.
 - Correção do workflow: o comando de instalação do driver Windows usa um bloco YAML para preservar os dois-pontos da opção do pip.
+
+- A revisão do PR protege o histórico na transferência de políticas, permite repetir backups após falha e documenta o primeiro acesso da equipe a partir de um clone. Inclui regressões para transferência entre docentes e interrupção antes da publicação da cópia.

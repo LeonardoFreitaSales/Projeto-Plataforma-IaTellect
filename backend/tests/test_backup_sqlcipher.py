@@ -44,6 +44,11 @@ class BackupProtegido(unittest.TestCase):
                     db, "read_windows_credential", credencial
                 ):
                     pasta = raiz / "backup"
+                    with patch.object(Path, "write_text", side_effect=OSError("falha fictícia no marcador")):
+                        with self.assertRaises(OSError):
+                            backup_banco.backup(pasta)
+                    self.assertFalse(pasta.exists())
+                    self.assertEqual(list(raiz.glob(".iatellect-*")), [])
                     arquivo = backup_banco.backup(pasta)
                     with self.assertRaises(FileExistsError):
                         backup_banco.backup(pasta)

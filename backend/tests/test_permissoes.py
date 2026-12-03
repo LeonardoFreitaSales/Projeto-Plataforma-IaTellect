@@ -542,6 +542,17 @@ def main():
         checa("bloqueio apos varias senhas atuais erradas", tentativas[-1], 429)
 
         # O autor é o admin: a visibilidade dos docentes depende exclusivamente do escopo.
+        _, mover = adm.req("POST", "/api/policies", {**pol, "details": "detalhe exclusivo da origem"})
+        rota = "/api/policies/" + mover["id"]
+        checa("admin transfere e edita a política", adm.req("PATCH", rota, {
+            "disciplineId": db["id"], "details": "detalhe para o destino"})[0], 200)
+        checa("destino recebe a política atual", pb.req("GET", rota)[1]["details"], "detalhe para o destino")
+        for cliente, esperado in ((adm, True), (pa, False), (pb, False)):
+            estado, eventos = cliente.req("GET", "/api/history?limit=500")
+            checa("histórico disponível para " + cliente.nome, estado, 200)
+            checa("visibilidade da transferência para " + cliente.nome, any(
+                e["entityId"] == mover["id"] and e["action"] == "updated" for e in eventos), esperado)
+
         nome_reutilizado = "Disciplina de regressão"
         _, anterior = adm.req("POST", "/api/disciplines", {"name": nome_reutilizado, "ownerId": a["id"]})
         _, regra = adm.req("POST", "/api/policies", {**pol, "disciplineId": anterior["id"]})
