@@ -9,7 +9,7 @@
 - O workflow inclui o teste em Windows com Python 3.12. Foi confirmada a disponibilidade do pacote binário para essa combinação. A execução no GitHub depende da publicação de um PR.
 - Em `data/`, o único arquivo rastreado é `.gitkeep`. O Git ignora o caminho do banco e o marcador SQLCipher desta instalação. Essa verificação de caminhos não equivale a uma varredura de segredos em todo o histórico.
 
-## Pendências em ordem de execução
+## Plano registrado antes da integração
 
 | Prioridade | Ação e responsável | Critério para encerrar |
 |---|---|---|
@@ -24,3 +24,9 @@
 A instalação protegida depende do marcador SQLCipher e da chave correta. Uma instalação nova sem o marcador usa SQLite convencional. Antes de inserir dados reais em outro computador, verificar qual modo foi configurado. A cópia de teste não comprova que a chave de recuperação da instalação real está disponível após a perda do notebook. A migração da chave da Groq para o cofre protege o armazenamento local; se houver evidência de divulgação anterior, revogar a chave antiga no provedor e cadastrar uma nova.
 
 O procedimento de recuperação está em [Backup e recuperação no Windows](backup-e-recuperacao.md).
+
+## Resultado da integração e da recuperação
+
+A branch incorporou a main em b8311f3. Passaram 213 verificações de permissões e funcionamento, cinco testes de contenção, um teste de backup com SQLCipher e um fluxo de navegador. A resolução preservou as consultas de turma e os controles por estado de matrícula.
+
+O operador escolheu o segundo volume fixo como único destino adicional. Uma cópia cifrada atualizada foi restaurada em pasta temporária restrita com a chave de recuperação; passaram as verificações de integridade SQLCipher, SQLite e chaves estrangeiras, além da consulta de leitura autorizada. Backup e material de recuperação residem no mesmo equipamento. A perda desse equipamento continua sem cobertura.
