@@ -1,5 +1,5 @@
 """Regras de acesso a disciplinas e turmas."""
-import sqlite3
+from app.db import sqlite3
 
 from .utils import HTTPError
 
@@ -84,3 +84,11 @@ def turma_disciplines(conn, turma_id):
     return [dict(r) for r in conn.execute(
         "SELECT d.id, d.name, d.ownerId FROM turma_disciplines td "
         "JOIN disciplines d ON d.id = td.disciplineId WHERE td.turmaId = ? ORDER BY td.rowid", (turma_id,))]
+
+
+def can_use_groq(conn, user):
+    if user["role"] in ("professor", "admin"):
+        return True
+    return user["role"] == "aluno" and conn.execute(
+        "SELECT 1 FROM matriculas WHERE studentId = ? AND status = 'aprovada' LIMIT 1",
+        (user["id"],)).fetchone() is not None

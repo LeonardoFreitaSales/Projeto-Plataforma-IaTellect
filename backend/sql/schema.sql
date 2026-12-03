@@ -114,6 +114,7 @@ CREATE TABLE IF NOT EXISTS history (
     authorId TEXT,
     authorName TEXT,
     authorRole TEXT,
-    changes TEXT
+    changes TEXT,
+    scopeDisciplineId TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_history_created ON history(createdAt DESC);

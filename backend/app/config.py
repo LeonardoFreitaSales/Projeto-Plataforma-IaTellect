@@ -4,10 +4,21 @@ from ipaddress import ip_address
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from .credentials import load_groq_key
+
 ROOT = Path(__file__).resolve().parents[1]
 FRONTEND_DIR = ROOT.parent / "frontend"
 TEST_MODE = os.environ.get("TEST_MODE") == "1"
-DATA_DIR = Path(os.environ["TEST_DATA_DIR"]).resolve() if TEST_MODE and os.environ.get("TEST_DATA_DIR") else ROOT.parent / "data"
+DATA_DIR = ROOT.parent / "data"
+if TEST_MODE:
+    test_path = os.environ.get("TEST_DATA_DIR")
+    if not test_path or not Path(test_path).is_absolute():
+        raise ValueError("TEST_MODE exige TEST_DATA_DIR absoluto e separado dos dados reais.")
+    test_dir = Path(test_path).resolve()
+    real_data = DATA_DIR.resolve()
+    if test_dir.is_relative_to(real_data) or real_data.is_relative_to(test_dir):
+        raise ValueError("A pasta de teste deve estar separada dos dados reais.")
+    DATA_DIR = test_dir
 DB_FILE = DATA_DIR / "Banco de Dados SQLite.db"
 SCHEMA_FILE = ROOT / "sql" / "schema.sql"
 HOST = os.environ.get("HOST") or "127.0.0.1"
@@ -23,8 +34,7 @@ for origin in ALLOWED_ORIGINS:
             or origin != f"{parsed.scheme}://{parsed.netloc}"):
         raise ValueError("ALLOWED_ORIGINS exige origens completas, por exemplo https://painel.exemplo.br")
 
-GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
-LIA_GROQ_ENABLED = bool(GROQ_API_KEY) and os.environ.get("LIA_GROQ_ENABLED") == "1"
+LIA_GROQ_ENABLED = not TEST_MODE and os.environ.get("LIA_GROQ_ENABLED") == "1" and bool(load_groq_key())
 GROQ_MODEL = os.environ.get("GROQ_MODEL") or "openai/gpt-oss-20b"
 
 COOKIE_NAME = "iatellect_sessao"

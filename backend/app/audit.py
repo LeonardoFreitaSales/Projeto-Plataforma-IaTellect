@@ -56,11 +56,12 @@ def diff(conn, entity, before, after):
 
 def log(conn, user, action, entity, entity_id, summary, before=None, after=None):
     changes = diff(conn, entity, before, after)
+    scope_id = (after or before or {}).get("disciplineId") if entity == "policy" else None
     conn.execute(
-        "INSERT INTO history (id, action, entity, entityId, summary, createdAt, authorId, authorName, authorRole, changes) "
-        "VALUES (?,?,?,?,?,?,?,?,?,?)",
+        "INSERT INTO history (id, action, entity, entityId, summary, createdAt, authorId, authorName, authorRole, changes, scopeDisciplineId) "
+        "VALUES (?,?,?,?,?,?,?,?,?,?,?)",
         (new_id(), action, entity, entity_id, summary, now_iso(), user["id"], user["name"], user["role"],
-         json.dumps(changes, ensure_ascii=False)),
+         json.dumps(changes, ensure_ascii=False), scope_id),
     )
     conn.execute(
         "DELETE FROM history WHERE id NOT IN (SELECT id FROM history ORDER BY createdAt DESC, rowid DESC LIMIT ?)",

@@ -27,11 +27,9 @@ def history(ctx):
 
 def professor_history_filter(conn, user):
     """Professor vê o que ele mesmo fez e o que diz respeito às matérias e turmas que gerencia."""
-    owned = conn.execute("SELECT id, name FROM disciplines WHERE ownerId = ?", (user["id"],)).fetchall()
-    discipline_ids, discipline_names = {r["id"] for r in owned}, {r["name"] for r in owned}
+    discipline_ids = {r["id"] for r in conn.execute("SELECT id FROM disciplines WHERE ownerId = ?", (user["id"],))}
     turma_ids = {t["id"] for t in conn.execute("SELECT * FROM turmas") if can_manage_turma(conn, user, t)}
     matricula_ids = {r["id"] for r in conn.execute("SELECT id, turmaId FROM matriculas") if r["turmaId"] in turma_ids}
-    policy_discipline = {r["id"]: r["disciplineId"] for r in conn.execute("SELECT id, disciplineId FROM policies")}
 
     def allowed(item):
         if item["authorId"] == user["id"]:
@@ -39,10 +37,11 @@ def professor_history_filter(conn, user):
         entity, entity_id = item["entity"], item["entityId"]
         if entity == "discipline":
             return entity_id in discipline_ids
-        if entity == "policy":  # política removida não existe mais: usa o nome da matéria registrado na alteração
-            return policy_discipline.get(entity_id) in discipline_ids or any(
-                c.get("field") == "disciplineId" and (c.get("to") in discipline_names or c.get("from") in discipline_names)
-                for c in item["changes"])
+        if entity == "policy":
+            # Uma transferência pode incluir dados anteriores da disciplina de origem.
+            if item["action"] == "updated" and any(c.get("field") == "disciplineId" for c in item["changes"]):
+                return False
+            return item.get("scopeDisciplineId") in discipline_ids
         if entity == "turma":
             return entity_id in turma_ids
         if entity == "matricula":

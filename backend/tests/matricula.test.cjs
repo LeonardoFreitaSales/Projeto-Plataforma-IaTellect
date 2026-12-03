@@ -4,7 +4,7 @@ const { chromium, request } = require("playwright-core");
 
 const origem = process.env.TEST_ORIGIN;
 const professor = "Professor Teste";
-const estudante = "Estudante Teste";
+const estudante = "Estudante <Exemplo> & 'Teste'";
 const senha = "senha-teste-123";
 
 async function prepararTurma(api) {
@@ -74,6 +74,9 @@ test("matrícula pendente, aprovação pelo professor e consulta à política", 
   await entrar(docente, professor);
   await docente.locator('[data-view="classes"]').click();
   await docente.locator('[data-action="section"]').click();
+  await docente.getByRole("button", { name: "Aprovar " + estudante, exact: true }).waitFor();
+  assert.equal(await docente.locator("#modal-body [data-spw]").count(), 0);
+  assert.equal(await docente.locator("#modal-body exemplo").count(), 0);
   await docente.getByRole("button", { name: "Aprovar " + estudante, exact: true }).click();
   await docente.getByRole("button", { name: "Mover " + estudante + " para não permitidos" }).waitFor();
 

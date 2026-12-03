@@ -32,7 +32,7 @@ class PanelHandler(BaseHTTPRequestHandler):
         except HTTPError as exc:
             self._send_json(exc.status, {"error": str(exc)})
         except Exception as exc:  # noqa: BLE001
-            print(f"Erro interno do servidor: {exc!r}", file=sys.stderr)
+            print(f"Erro interno do servidor ({type(exc).__name__}).", file=sys.stderr)
             self._send_json(500, {"error": "Erro interno do servidor."})
 
     do_GET = do_HEAD = do_POST = do_PUT = do_PATCH = do_DELETE = do_OPTIONS = _dispatch

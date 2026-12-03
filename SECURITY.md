@@ -14,4 +14,10 @@ Habilite TRUST_PROXY=1 somente atrás de um proxy administrado pela equipe e inf
 
 ## Publicar o código
 
-Gere o pacote pela árvore versionada do Git. A pasta de dados contém o banco e pode conter a senha inicial em texto claro. Guarde backups privados com acesso restrito. Após entrar, troque a senha inicial e remova o arquivo de senha.
+Gere o pacote pela árvore versionada do Git. A pasta de dados contém o banco. Instalações antigas podem conter o arquivo de senha inicial em texto claro. Guarde backups privados com acesso restrito. Após entrar, troque a senha inicial e remova o arquivo de senha.
+
+Para conferir um ZIP de distribuição gerado por Git, execute
+`python backend/verificar_pacote.py "CAMINHO_DO_ZIP" --commit HASH_DO_COMMIT`
+na raiz do projeto. O verificador compara o inventário e o conteúdo com o arquivo
+gerado por Git para o commit escolhido e reprova dados locais, arquivos de recuperação
+e pacotes aninhados. Um backup privado tem composição diferente e deve ficar separado.

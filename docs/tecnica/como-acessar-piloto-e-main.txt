@@ -30,9 +30,7 @@ Abra um terminal Git Bash na pasta IaTellect-main-visualizacao e execute:
 python backend/server.py
 
 Abra o endereço exibido no terminal. A porta padrão é 3002.
-Na primeira execução, o usuário padrão é admin. Se a senha foi gerada
-automaticamente, consulte data/senha_admin_inicial.txt dentro dessa pasta.
-Após trocar a senha, use a nova. Os dados ficam salvos nessa instalação.
+Na primeira execução, defina a senha do administrador no terminal. Use a senha vigente no login. Os dados ficam salvos nessa instalação.
 
 3. Abrir o piloto com dados fictícios
 

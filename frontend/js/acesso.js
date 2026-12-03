@@ -41,7 +41,7 @@ export function enableAuth(onLogin) {
   byId("login-tab").onclick = () => tab(false);
   byId("forgot-access").onclick = () => {
     byId("login-message").textContent =
-      "Peça a redefinição da senha ao administrador. Estudantes também podem procurar o professor da turma.";
+      "Peça a redefinição da senha ao administrador.";
   };
   document.querySelectorAll("[data-password-toggle]").forEach((button) => {
     button.onclick = () => {

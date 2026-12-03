@@ -3,6 +3,7 @@ import re
 import unicodedata
 
 from app.config import LIA_GROQ_ENABLED
+from app.permissions import can_use_groq
 from app.utils import text
 from .policies import visible_policies
 
@@ -224,7 +225,7 @@ def consulta(ctx, user):
     resposta = {"policies": resultados[:8], "total": len(resultados)}
     if not resultados:
         if pertence_ao_escopo(pergunta, politicas):
-            if LIA_GROQ_ENABLED:
+            if LIA_GROQ_ENABLED and can_use_groq(ctx.conn, user):
                 resposta["podeReformular"] = True
         elif re.fullmatch(r"(?:posso usar ia |qual a politica )(?:na |no |da |do )(?:prova|atividade|trabalho) (?:de |da |do )?[a-z0-9]+(?: de [a-z0-9]+)?", frase):
             # Uma atividade ausente ou invisível recebe a mesma resposta local.
