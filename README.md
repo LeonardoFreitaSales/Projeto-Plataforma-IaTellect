@@ -54,7 +54,7 @@ Protótipo de uma plataforma para organizar e consultar políticas acadêmicas s
 
 - Registra disciplinas e políticas com um dos seguintes estados: **permitido**, **permitido com restrições** ou **proibido**.
 
-- Permite informar atividade, condições, detalhes e fonte da política.
+- Permite informar atividade, condições e detalhes da política.
 
 - Organiza turmas, disciplinas vinculadas e solicitações de matrícula, que podem ficar pendentes, ser aprovadas ou recusadas.
 
@@ -72,14 +72,14 @@ Protótipo de uma plataforma para organizar e consultar políticas acadêmicas s
 
 | 1. Selecionar disciplina | 2. Consultar regras | 3. Verificar o nível |
 | :---: | :---: | :---: |
-| Escolha a disciplina e o tipo de atividade acadêmica. | Consulte as políticas, condições, detalhes e fontes cadastradas. | Confirme se o uso de IA está permitido, permitido com restrições ou proibido. |
+| Escolha a disciplina e o tipo de atividade acadêmica. | Consulte as políticas, condições e detalhes cadastrados. | Confirme se o uso de IA está permitido, permitido com restrições ou proibido. |
 
 ### Estados de política
 
 | Estado | Identificação visual | Significado |
 | --- | :---: | --- |
 | **Permitido** | ![Estado permitido em verde](https://img.shields.io/badge/Permitido-3e9c6a?style=flat-square) | Atividade em que o uso de IA é aceito. |
-| **Permitido com restrições** | ![Estado permitido com restrições em amarelo](https://img.shields.io/badge/Com_restri%C3%A7%C3%B5es-e0a13e?style=flat-square) | Uso aceito com condições, detalhes e fonte da política registrados. |
+| **Permitido com restrições** | ![Estado permitido com restrições em amarelo](https://img.shields.io/badge/Com_restri%C3%A7%C3%B5es-e0a13e?style=flat-square) | Uso aceito com condições e detalhes registrados. |
 | **Proibido** | ![Estado proibido em vermelho](https://img.shields.io/badge/Proibido-ce5365?style=flat-square) | Atividade em que o uso de IA não é permitido. |
 
 > [!IMPORTANT]
@@ -173,7 +173,7 @@ As imagens registram o desenho original da [interface](frontend/) com dados de d
 | Disciplinas e políticas | Clareza das políticas |
 | :---: | :---: |
 | <img src="docs/identidade-visual/assets/readme/screen-disciplinas.png" alt="Tela de disciplinas e políticas com filtros e cartões de disciplinas" width="600"> | <img src="docs/identidade-visual/assets/readme/screen-clareza.png" alt="Tela de clareza das políticas com índice e pontos de atenção" width="600"> |
-| **Consulta das regras por disciplina e atividade.** | **Acompanhamento de cobertura, fontes e detalhamento.** |
+| **Consulta das regras por disciplina e atividade.** | **Acompanhamento de cobertura e detalhamento.** |
 
 | Área do estudante | Plano de uso responsável |
 | :---: | :---: |

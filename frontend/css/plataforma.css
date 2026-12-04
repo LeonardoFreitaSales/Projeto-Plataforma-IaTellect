@@ -710,7 +710,7 @@ tbody tr:hover { background: #fbfcfe; }
 .wizard-progress-track { height: 6px; overflow: hidden; border-radius: 999px; background: #e6edf2; }
 .wizard-progress-fill { height: 100%; border-radius: inherit; background: var(--brand); transition: width .2s ease; }
 .wizard-progress-meta { display: flex; justify-content: space-between; margin-top: 7px; color: var(--muted); font-size: .75rem; }
-.wizard-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 0 0 22px; padding: 0; list-style: none; }
+.wizard-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 22px; padding: 0; list-style: none; }
 .wizard-step {
   min-width: 0;
   padding: 8px 6px;
@@ -867,7 +867,7 @@ tbody tr:hover { background: #fbfcfe; }
   .dashboard-banner > .tag { grid-column: 2; justify-self: start; }
   .attention-item { grid-template-columns: auto 1fr; }
   .attention-item > .btn, .attention-item > .tag:last-child { grid-column: 2; justify-self: start; }
-  .wizard-steps { grid-template-columns: repeat(5, minmax(62px, 1fr)); overflow-x: auto; padding-bottom: 5px; }
+  .wizard-steps { grid-template-columns: repeat(4, minmax(62px, 1fr)); overflow-x: auto; padding-bottom: 5px; }
   .choice-grid { grid-template-columns: 1fr; }
   .policy-choice-body { min-height: auto; }
   .policy-preview dl { grid-template-columns: 1fr; gap: 3px; }

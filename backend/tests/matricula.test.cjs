@@ -20,16 +20,16 @@ async function prepararTurma(api) {
   await api.put("/api/turmas/" + turma.id + "/disciplines/" + historia.id, { failOnStatusCode: true });
   await post("/api/policies", {
     disciplineId: historia.id, activityName: "Prova final", activityType: "prova",
-    status: "permitido", source: "Guia de História",
+    status: "permitido", details: "Indique a ferramenta utilizada",
   });
   await api.put("/api/turmas/" + turma.id + "/disciplines/" + disciplina.id, { failOnStatusCode: true });
   await post("/api/policies", {
     disciplineId: disciplina.id, activityName: "Avaliação <final>", activityType: "prova",
-    status: "proibido", source: "Plano de ensino",
+    status: "proibido", details: "Resolva sem assistência de IA",
   });
   await post("/api/policies", {
     disciplineId: disciplina.id, activityName: "Avaliação parcial", activityType: "prova",
-    status: "permitido", source: "Guia da avaliação parcial",
+    status: "permitido", details: "Confira os cálculos",
   });
 }
 
@@ -86,7 +86,7 @@ test("matrícula pendente, aprovação pelo professor e consulta à política", 
   await aluno.locator("#assistant-toggle").click();
   await aluno.locator("#chat-input").fill("Posso usar IA na avaliação final?");
   await aluno.locator("#chat-form [type=submit]").click();
-  await aluno.locator("#chat-log .message").filter({ hasText: /Avaliação <final>[\s\S]*Proibido[\s\S]*Plano de ensino/ }).waitFor();
+  await aluno.locator("#chat-log .message").filter({ hasText: /Avaliação <final>[\s\S]*Proibido[\s\S]*Resolva sem assistência de IA/ }).waitFor();
   const perguntar = async (texto) => {
     await aluno.locator("#chat-input").fill(texto);
     await aluno.locator("#chat-input").press("Enter");
@@ -96,7 +96,7 @@ test("matrícula pendente, aprovação pelo professor e consulta à política", 
   await perguntar("3");
   await aluno.getByText(/Digite um número de 1 a 2/).waitFor();
   await perguntar("2");
-  await aluno.locator("#chat-log .message").filter({ hasText: /Permitido[\s\S]*Guia da avaliação parcial/ }).waitFor();
+  await aluno.locator("#chat-log .message").filter({ hasText: /Permitido[\s\S]*Confira os cálculos/ }).waitFor();
   await aluno.locator("#assistant-clear").click();
   await perguntar("2");
   await aluno.locator("#chat-log .message").filter({ hasText: "Não encontrei uma política" }).waitFor();
@@ -104,13 +104,13 @@ test("matrícula pendente, aprovação pelo professor e consulta à política", 
 
   await aluno.locator("#assistant-toggle").click();
   for (const [pergunta, esperada] of [
-    ["Avaliação parcial", "Guia da avaliação parcial"],
-    ["Posso usar IA na avaliação parcial de Estatística?", "Guia da avaliação parcial"],
-    ["Nessa mesma matéria, posso usar IA na prova final?", "Plano de ensino"],
-    ["E na prova final?", "Plano de ensino"],
-    ["Prova final de Estatística", "Plano de ensino"],
-    ["O professor deixa usar inteligência artificial na avaliação parcial de Estatística?", "Guia da avaliação parcial"],
-    ["E na prova final de História?", "Guia de História"],
+    ["Avaliação parcial", "Confira os cálculos"],
+    ["Posso usar IA na avaliação parcial de Estatística?", "Confira os cálculos"],
+    ["Nessa mesma matéria, posso usar IA na prova final?", "Resolva sem assistência de IA"],
+    ["E na prova final?", "Resolva sem assistência de IA"],
+    ["Prova final de Estatística", "Resolva sem assistência de IA"],
+    ["O professor deixa usar inteligência artificial na avaliação parcial de Estatística?", "Confira os cálculos"],
+    ["E na prova final de História?", "Indique a ferramenta utilizada"],
   ]) {
     const respostas = aluno.locator("#chat-log .message:not(.user)");
     const anteriores = await respostas.count();
@@ -234,6 +234,6 @@ test("matrícula pendente, aprovação pelo professor e consulta à política", 
   const detalhes = aluno.locator("#app-modal");
   await detalhes.getByText("Avaliação <final>", { exact: true }).waitFor();
   await detalhes.getByText("Proibido", { exact: true }).waitFor();
-  await detalhes.getByText(/Plano de ensino/).waitFor();
+  await detalhes.getByText(/Resolva sem assistência de IA/).waitFor();
   assert.deepEqual(consultas.sort(), ["/api/disciplines", "/api/policies"]);
 });

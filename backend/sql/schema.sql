@@ -49,7 +49,6 @@ CREATE TABLE IF NOT EXISTS policies (
     status TEXT NOT NULL CHECK (status IN ('proibido', 'restricao', 'permitido')),
     conditions TEXT NOT NULL DEFAULT '',
     details TEXT NOT NULL DEFAULT '',
-    source TEXT NOT NULL DEFAULT '',
     createdAt TEXT NOT NULL,
     updatedAt TEXT NOT NULL
 );

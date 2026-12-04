@@ -4,16 +4,21 @@ from app.permissions import get_discipline, require_edit, require_visible, visib
 from app.utils import HTTPError, NOT_FOUND, bad, new_id, now_iso, text
 
 
+POLICY_SELECT = (
+    "SELECT p.id, p.disciplineId, p.activityType, p.activityName, p.status, p.conditions, p.details, "
+    "p.createdAt, p.updatedAt, d.name AS disciplineName FROM policies p "
+    "LEFT JOIN disciplines d ON d.id = p.disciplineId "
+)
+
+
 def policy_view(conn, policy_id):
     return dict(conn.execute(
-        "SELECT p.*, d.name AS disciplineName FROM policies p LEFT JOIN disciplines d ON d.id = p.disciplineId "
-        "WHERE p.id = ?", (policy_id,)).fetchone())
+        POLICY_SELECT + "WHERE p.id = ?", (policy_id,)).fetchone())
 
 
 def policy_rows(conn, where="", args=()):
     return [dict(r) for r in conn.execute(
-        "SELECT p.*, d.name AS disciplineName FROM policies p LEFT JOIN disciplines d ON d.id = p.disciplineId "
-        f"{where} ORDER BY p.rowid", args)]
+        POLICY_SELECT + f"{where} ORDER BY p.rowid", args)]
 
 
 def policy_data(data, current):
@@ -36,7 +41,7 @@ def policy_data(data, current):
             "activityName": text(get("activityName", None), "activityName", 180), "status": status,
             "conditions": text(get("conditions"), "conditions", 3000, False),
             "details": text(get("details"), "details", 5000, False),
-            "source": text(get("source"), "source", 500, False), "updatedAt": now_iso()}
+            "updatedAt": now_iso()}
 
 
 def visible_policies(conn, user):
@@ -63,10 +68,10 @@ def policies(ctx, user, ident):
             require_edit(conn, user, data["disciplineId"])
             item = {"id": new_id(), **data, "createdAt": now_iso()}
             conn.execute(
-                "INSERT INTO policies (id, disciplineId, activityType, activityName, status, conditions, details, source, createdAt, updatedAt) "
-                "VALUES (?,?,?,?,?,?,?,?,?,?)",
+                "INSERT INTO policies (id, disciplineId, activityType, activityName, status, conditions, details, createdAt, updatedAt) "
+                "VALUES (?,?,?,?,?,?,?,?,?)",
                 (item["id"], item["disciplineId"], item["activityType"], item["activityName"], item["status"],
-                 item["conditions"], item["details"], item["source"], item["createdAt"], item["updatedAt"]))
+                 item["conditions"], item["details"], item["createdAt"], item["updatedAt"]))
             log(conn, user, "created", "policy", item["id"], f"Política criada: {item['activityName']}", None, item)
             return 201, policy_view(conn, item["id"])
         raise NOT_FOUND
@@ -83,9 +88,9 @@ def policies(ctx, user, ident):
         data = policy_data(ctx.body, current)
         require_edit(conn, user, data["disciplineId"])
         conn.execute(
-            "UPDATE policies SET disciplineId=?, activityType=?, activityName=?, status=?, conditions=?, details=?, source=?, updatedAt=? WHERE id=?",
+            "UPDATE policies SET disciplineId=?, activityType=?, activityName=?, status=?, conditions=?, details=?, updatedAt=? WHERE id=?",
             (data["disciplineId"], data["activityType"], data["activityName"], data["status"], data["conditions"],
-             data["details"], data["source"], data["updatedAt"], ident))
+             data["details"], data["updatedAt"], ident))
         log(conn, user, "updated", "policy", ident, f"Política atualizada: {data['activityName']}", current, {**current, **data})
         return 200, policy_view(conn, ident)
     if method == "DELETE":
