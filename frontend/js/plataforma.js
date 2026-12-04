@@ -150,6 +150,38 @@ async function navigate(view) {
       $("[data-pending-count]").textContent = pending;
       $("[data-pending-count]").hidden = !pending;
     }
+    if (view === "home" && state.user.role === "aluno" && !state.turmas.some(t => t.status === "aprovada")) {
+      const pending = state.turmas.find(t => t.status === "pendente");
+      if (pending) {
+        root.innerHTML = `<h1>Aguardando aprovação</h1><p>Sua solicitação para ${e(pending.name)} está pendente.</p>`;
+        return;
+      }
+      const all = await request("/api/public/turmas");
+      if (revision !== ticket) return;
+      const choices = all.filter(t => !state.turmas.some(m => m.id === t.id));
+      root.innerHTML = "<h1>Você está sem turma ativa</h1>";
+      if (!choices.length) {
+        root.insertAdjacentHTML("beforeend", "<p>Nenhuma turma disponível. Consulte seu professor.</p>");
+        return;
+      }
+      root.insertAdjacentHTML("beforeend", '<form><label>Turma disponível <select required></select></label> <button class="btn primary">Solicitar matrícula</button><p role="status"></p></form>');
+      const form = root.querySelector("form");
+      const select = form.querySelector("select");
+      select.add(new Option("Selecione sua turma", ""));
+      choices.forEach(t => select.add(new Option(t.name, t.id)));
+      form.onsubmit = async event => {
+        event.preventDefault();
+        form.querySelector("button").disabled = true;
+        try {
+          await request("/api/turmas/" + encodeURIComponent(select.value) + "/enrollments", {method: "POST", body: "{}"});
+          if (ticket === revision) await navigate("home");
+        } catch (error) {
+          form.querySelector("[role=status]").textContent = error.message;
+          form.querySelector("button").disabled = false;
+        }
+      };
+      return;
+    }
     const markup = sections[view]
       ? await section(view)
       : { home, disciplines: disciplineView, reports, responsible: reflection }[

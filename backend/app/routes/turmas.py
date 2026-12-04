@@ -31,6 +31,19 @@ def turmas(ctx, user, ident, sub, sid):
         raise NOT_FOUND
 
     turma = get_turma(conn, ident)
+    if sub == "enrollments" and not sid and method == "POST":
+        require_role(user, "aluno")
+        stamp = now_iso()
+        result = conn.execute(
+            "INSERT INTO matriculas (id,turmaId,studentId,status,createdAt,updatedAt) "
+            "SELECT ?,?,?,'pendente',?,? WHERE NOT EXISTS "
+            "(SELECT 1 FROM matriculas WHERE studentId=? AND status IN ('aprovada','pendente')) "
+            "ON CONFLICT(turmaId,studentId) DO NOTHING",
+            (new_id(), ident, user["id"], stamp, stamp, user["id"]))
+        if result.rowcount != 1:
+            raise HTTPError(409, "Confira suas matrículas antes de solicitar novamente.")
+        log(conn, user, "created", "turma", ident, "Solicitação de matrícula")
+        return 201, {"status": "pendente"}
     if sub == "disciplines" and sid and method in ("PUT", "DELETE"):
         discipline = require_edit(conn, user, sid)
         if user["role"] == "professor":

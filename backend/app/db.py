@@ -20,6 +20,10 @@ DB_LOCK = threading.Lock()
 
 
 def connect():
+    if os.environ.get("VERCEL") == "1":
+        from .turso_db import Connection
+        return Connection(os.environ.get("TURSO_DATABASE_URL", ""), os.environ.get("TURSO_AUTH_TOKEN", ""))
+
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     if DATA_DIR.is_symlink() or (hasattr(DATA_DIR, "is_junction") and DATA_DIR.is_junction()):
         raise RuntimeError("A pasta data desta versão não pode ser um atalho para outro local.")

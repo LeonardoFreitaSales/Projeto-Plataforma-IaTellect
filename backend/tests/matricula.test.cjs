@@ -33,11 +33,11 @@ async function prepararTurma(api) {
   });
 }
 
-async function entrar(pagina, nome) {
+async function entrar(pagina, nome, titulo = nome) {
   await pagina.locator("#login-identity").fill(nome);
   await pagina.locator("#login-password").fill(senha);
   await pagina.locator("#login-form [type=submit]").click();
-  await pagina.locator("#view-root h1").filter({ hasText: nome }).waitFor();
+  await pagina.locator("#view-root h1").filter({ hasText: titulo }).waitFor();
 }
 
 test("matrícula pendente, aprovação pelo professor e consulta à política", async (t) => {
@@ -61,7 +61,7 @@ test("matrícula pendente, aprovação pelo professor e consulta à política", 
   await aluno.locator("#register-password").fill(senha);
   await aluno.locator("#register-form [type=submit]").click();
   await aluno.locator("#login-message").filter({ hasText: "solicitação" }).waitFor();
-  await entrar(aluno, estudante);
+  await entrar(aluno, estudante, "Aguardando aprovação");
   await aluno.locator('[data-view="disciplines"]').click();
   await aluno.getByText("Nenhuma disciplina encontrada.", { exact: true }).waitFor();
 
