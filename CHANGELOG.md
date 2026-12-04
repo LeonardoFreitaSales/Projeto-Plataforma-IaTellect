@@ -222,3 +222,7 @@ As mudanças entraram na `main` pelo [PR #11](https://github.com/LeonardoFreitaS
 - As abas de acesso e matrícula passam a aceitar cliques depois que o módulo de autenticação registra as ações, inclusive ao entrar pela apresentação.
 
 - Removido o campo Fonte das políticas, do cadastro, da edição, das consultas da Lia, do acompanhamento e da apresentação. Políticas antigas continuam acessíveis.
+
+- Aviso de Privacidade e Termos de Uso e Segurança disponíveis na apresentação e antes do envio da matrícula. A equipe do IaTellect é a responsável indicada.
+
+- O rodapé do menu do painel oferece acesso por teclado aos Termos de Uso e Segurança e ao Aviso de Privacidade.
