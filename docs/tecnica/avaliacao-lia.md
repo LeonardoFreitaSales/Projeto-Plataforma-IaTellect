@@ -1,5 +1,7 @@
 # Avaliação da busca da Lia
 
+As referências ao campo Fonte abaixo documentam testes anteriores. A consulta atual apresenta a atividade, a decisão, as condições e os detalhes da política.
+
 Conversa executada no Chrome com uma aluna fictícia após a aprovação da matrícula. O banco temporário continha três políticas visíveis. Estatística permitia IA na avaliação parcial e proibia na avaliação final. História permitia IA na prova final. A diferença entre as regras torna observável se a assistente conserva a disciplina ao responder.
 
 Para repetir, cadastre essas políticas com os tipos de atividade definidos como prova, vincule ambas as disciplinas à turma e abra o chat como aluna aprovada. Limpe a conversa uma vez e envie as perguntas na ordem abaixo.

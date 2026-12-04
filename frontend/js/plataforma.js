@@ -365,7 +365,6 @@ $("#chat-form").onsubmit = async (event) => {
       message([
         p.disciplineName + " · " + p.activityName,
         levels[p.status][0], p.conditions, p.details,
-        "Fonte: " + (p.source || "Política cadastrada na plataforma"),
       ].filter(Boolean).join("\n"));
     }
     if (total === 0) {

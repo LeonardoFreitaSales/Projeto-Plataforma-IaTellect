@@ -53,7 +53,7 @@ export function disciplineView({ user }) {
     heading(
       "Consultar",
       "Disciplinas e políticas",
-      "Consulte as atividades, condições e fontes de cada disciplina.",
+      "Consulte as atividades, condições e detalhes de cada disciplina.",
       (user.role === "admin" ? action("new", "Nova disciplina") : "") +
         (user.role !== "aluno"
           ? action("new-policy", "Nova política", true)
@@ -95,7 +95,7 @@ export function policyDetails(policies) {
     policies
       .map(
         (p) =>
-          `<article class="card card-pad"><div class="section-head"><h3>${e(p.activityName)}</h3>${badge(p.status)}</div><p>${e(p.conditions)}</p><p>${e(p.details)}</p><small>Fonte · ${e(p.source || "Não informada")}</small></article>`,
+          `<article class="card card-pad"><div class="section-head"><h3>${e(p.activityName)}</h3>${badge(p.status)}</div><p>${e(p.conditions)}</p><p>${e(p.details)}</p></article>`,
       )
       .join("") || empty("Nenhuma política cadastrada.")
   );
@@ -104,14 +104,13 @@ export function reports({ disciplines, policies }) {
   const missing = disciplines.filter(
     (d) => !policies.some((p) => p.disciplineId === d.id),
   );
-  const noSource = policies.filter((p) => !p.source?.trim());
   return (
     heading(
       "Acompanhamento",
       "Clareza das políticas",
       "Identifique orientações que precisam de revisão.",
     ) +
-    `<section class="grid two-col">${section("Disciplinas sem política", missing.map((d) => row("book", d.name, d.code)).join("") || empty("Todas as disciplinas visíveis têm políticas, ou ainda não há disciplinas."))}${section("Políticas sem fonte", noSource.map((p) => row("chart", p.activityName, p.disciplineName)).join("") || empty("Nenhuma política sem fonte."))}</section>`
+    `<section>${section("Disciplinas sem política", missing.map((d) => row("book", d.name, d.code)).join("") || empty("Todas as disciplinas visíveis têm políticas, ou ainda não há disciplinas."))}</section>`
   );
 }
 export function reflection() {

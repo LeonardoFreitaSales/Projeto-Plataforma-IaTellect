@@ -18,6 +18,8 @@ def history(ctx):
             item["changes"] = json.loads(item["changes"]) if item.get("changes") else []
         except ValueError:
             item["changes"] = []
+        if item["entity"] == "policy":
+            item["changes"] = [c for c in item["changes"] if c.get("field") != "source"]
         result.append(item)
     if scoped:
         allowed = professor_history_filter(ctx.conn, ctx.user)

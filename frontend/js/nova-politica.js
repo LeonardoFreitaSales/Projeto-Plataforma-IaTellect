@@ -2,7 +2,7 @@ import { request, escapeHtml as e } from "./api.js";
 import { show } from "./painel.js";
 import { notify } from "./painel-disciplinas.js";
 
-const steps = ["Contexto", "Decisão", "Condições", "Fonte", "Revisão"];
+const steps = ["Contexto", "Decisão", "Condições", "Revisão"];
 const types = {
   trabalho: "Trabalho",
   prova: "Prova",
@@ -34,7 +34,6 @@ export function newPolicy(user, disciplines) {
       status: "restricao",
       conditions: "",
       details: "",
-      source: "",
     },
     ...draft,
   };
@@ -85,16 +84,10 @@ export function newPolicy(user, disciplines) {
           `<textarea name="details" maxlength="5000">${e(data.details)}</textarea>`,
         )
       );
-    if (step === 3)
-      return field(
-        "Fonte da política",
-        `<input name="source" maxlength="500" value="${e(data.source)}" placeholder="Plano de ensino ou orientação docente">`,
-      );
     const discipline = allowed.find((d) => d.id === data.disciplineId);
     return `<article class="policy-preview"><div class="policy-preview-head"><div><h3>${e(data.activityName)}</h3><small>${e(discipline.name)} · ${types[data.activityType]}</small></div><strong>${levels[data.status]}</strong></div><dl>${[
       ["Condições", data.conditions],
       ["Detalhes", data.details],
-      ["Fonte", data.source],
     ]
       .map(
         ([label, value]) =>
@@ -111,7 +104,7 @@ export function newPolicy(user, disciplines) {
       )
       .join("");
     show(
-      "Nova política · etapa " + (step + 1) + " de 5",
+      "Nova política · etapa " + (step + 1) + " de " + steps.length,
       `<ol class="wizard-steps">${indicators}</ol><form id="policy-wizard"><div class="wizard-panel">${panel()}</div><p role="alert" id="wizard-error"></p><div class="wizard-actions"><button class="btn" type="button" data-draft>Guardar rascunho nesta sessão</button><div class="wizard-actions-group">${step ? '<button class="btn" type="button" data-back>Voltar</button>' : ""}<button class="btn primary" type="submit">${last ? "Publicar política" : "Continuar"}</button></div></div></form>`,
     );
     const form = document.querySelector("#policy-wizard");

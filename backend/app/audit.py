@@ -6,7 +6,7 @@ from .utils import new_id, now_iso
 
 FIELDS = {
     "discipline": ["name", "code", "instructor", "ownerId"],
-    "policy": ["disciplineId", "activityType", "activityName", "status", "conditions", "details", "source"],
+    "policy": ["disciplineId", "activityType", "activityName", "status", "conditions", "details"],
     "announcement": ["title", "message", "active"],
     "turma": ["name"],
     "user": ["name", "role"],

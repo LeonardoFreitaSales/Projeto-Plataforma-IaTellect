@@ -128,7 +128,6 @@ async function history() {
       status: "Status",
       conditions: "Condições",
       details: "Detalhes",
-      source: "Fonte",
       disciplineId: "Disciplina",
       title: "Título",
       message: "Mensagem",
@@ -345,7 +344,7 @@ async function managePolicyForm(item, did) {
   if (!d) return manageDisciplines();
   show(
     item.id ? "Editar política" : "Adicionar política",
-    `<div class="ctx"><small>Disciplina</small><strong>${esc(d.name)}</strong></div><form class="form"><div class="form-grid"><div class="field"><label for="mp-type">Tipo de atividade</label><select id="mp-type" name="activityType">${TY}</select></div><div class="field"><label for="mp-status">Uso de IA</label><select id="mp-status" name="status">${ST}</select></div></div><div class="field"><label for="mp-name">Atividade *</label><input id="mp-name" name="activityName" required maxlength="180" value="${esc(item.activityName)}" placeholder="Ex.: Relatório final"></div><div class="field"><label for="mp-source">Fonte</label><input id="mp-source" name="source" maxlength="500" value="${esc(item.source)}"></div><div class="field"><label for="mp-cond">Condições</label><textarea id="mp-cond" name="conditions" maxlength="3000">${esc(item.conditions)}</textarea></div><div class="field"><label for="mp-det">Detalhes</label><textarea id="mp-det" name="details" maxlength="5000">${esc(item.details)}</textarea></div><div class="form-message"></div><div class="form-actions"><button class="btn" type="button" data-no>Cancelar</button>${button("Salvar política", true)}</div></form>`,
+    `<div class="ctx"><small>Disciplina</small><strong>${esc(d.name)}</strong></div><form class="form"><div class="form-grid"><div class="field"><label for="mp-type">Tipo de atividade</label><select id="mp-type" name="activityType">${TY}</select></div><div class="field"><label for="mp-status">Uso de IA</label><select id="mp-status" name="status">${ST}</select></div></div><div class="field"><label for="mp-name">Atividade *</label><input id="mp-name" name="activityName" required maxlength="180" value="${esc(item.activityName)}" placeholder="Ex.: Relatório final"></div><div class="field"><label for="mp-cond">Condições</label><textarea id="mp-cond" name="conditions" maxlength="3000">${esc(item.conditions)}</textarea></div><div class="field"><label for="mp-det">Detalhes</label><textarea id="mp-det" name="details" maxlength="5000">${esc(item.details)}</textarea></div><div class="form-message"></div><div class="form-actions"><button class="btn" type="button" data-no>Cancelar</button>${button("Salvar política", true)}</div></form>`,
   );
   const f = body.querySelector("form");
   f.status.value = item.status || "proibido";

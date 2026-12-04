@@ -344,7 +344,7 @@ def main():
         _, resposta = pa.req("POST", rota_lia, {"query": "prova"})
         checa("Lia distingue provas parecidas", {p["activityName"] for p in resposta["policies"]}, {"Prova 1", "Prova 2"})
         _, resposta = pa.req("POST", rota_lia, {"query": "revisao ortografica"})
-        checa("Lia procura condições e preserva fonte", [p["source"] for p in resposta["policies"]], ["Plano de ensino"])
+        checa("Lia retorna condições sem o campo legado", [(p["conditions"], "source" in p) for p in resposta["policies"]], [("Revisão ortográfica", False)])
         _, resposta = pa.req("POST", rota_lia, {"query": "Filtre as políticas proibidas"})
         checa("Lia filtra pela situação", [p["activityName"] for p in resposta["policies"]], ["Prova 1"])
         pa.req("DELETE", "/api/policies/" + nova["id"])
