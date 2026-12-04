@@ -226,3 +226,4 @@ As mudanças entraram na `main` pelo [PR #11](https://github.com/LeonardoFreitaS
 - Aviso de Privacidade e Termos de Uso e Segurança disponíveis na apresentação e antes do envio da matrícula. A equipe do IaTellect é a responsável indicada.
 
 - O rodapé do menu do painel oferece acesso por teclado aos Termos de Uso e Segurança e ao Aviso de Privacidade.
+- Reserva espaço no menu lateral para acessar Termos e privacidade junto ao controle de acessibilidade.

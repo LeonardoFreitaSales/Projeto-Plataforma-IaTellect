@@ -273,3 +273,13 @@ html[data-theme="escuro"] .a11y-option[aria-pressed="true"] {
 @media (max-width: 820px) { #sidebar-resize { display: none; } }
 
 .menu-minimizado #sidebar-resize { display: none; }
+
+/* Keep the fixed accessibility control below the scrollable navigation. */
+#navigation-sidebar {
+  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+}
+body:has(#app-shell:not([hidden])) .accessibility-menu {
+  left: auto;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+}
