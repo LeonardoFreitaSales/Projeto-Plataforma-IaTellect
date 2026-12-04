@@ -10,7 +10,8 @@ from app.routes import api
 from app.utils import HTTPError
 
 
-STATIC_FILES = {path: FRONTEND_DIR / "index.html" for path in ("/", "/index.html", "/acesso.html")}
+STATIC_FILES = {path: FRONTEND_DIR / "index.html" for path in ("/index.html", "/acesso.html")}
+STATIC_FILES["/"] = FRONTEND_DIR / "apresentacao.html"
 PUBLIC_DIRS = {"css", "js", "img"}
 
 

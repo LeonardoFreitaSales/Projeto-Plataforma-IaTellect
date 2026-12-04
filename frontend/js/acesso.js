@@ -39,6 +39,8 @@ export function enableAuth(onLogin) {
   }
   byId("register-tab").onclick = () => tab(true);
   byId("login-tab").onclick = () => tab(false);
+  byId("register-tab").disabled = false;
+  byId("login-tab").disabled = false;
   byId("forgot-access").onclick = () => {
     byId("login-message").textContent =
       "Peça a redefinição da senha ao administrador.";

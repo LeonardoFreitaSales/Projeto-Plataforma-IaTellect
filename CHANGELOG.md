@@ -217,3 +217,6 @@ As mudanças entraram na `main` pelo [PR #11](https://github.com/LeonardoFreitaS
 - Correção do workflow: o comando de instalação do driver Windows usa um bloco YAML para preservar os dois-pontos da opção do pip.
 
 - A revisão do PR protege o histórico na transferência de políticas, permite repetir backups após falha e documenta o primeiro acesso da equipe a partir de um clone. Inclui regressões para transferência entre docentes e interrupção antes da publicação da cópia.
+
+- A página inicial traz a apresentação da branch landing-page. Os botões levam ao acesso da plataforma, e os testes verificam a navegação da apresentação ao login.
+- As abas de acesso e matrícula passam a aceitar cliques depois que o módulo de autenticação registra as ações, inclusive ao entrar pela apresentação.

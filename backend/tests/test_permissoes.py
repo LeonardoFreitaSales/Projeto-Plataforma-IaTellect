@@ -428,7 +428,9 @@ def main():
         s, pagina = anon.req("GET", "/acesso.html")
         checa("tela de acesso e servida sem login -> 200", s, 200)
         html_ux = (FRONTEND_DIR / "index.html").read_text(encoding="utf-8")
-        for caminho in ("/", "/index.html", "/acesso.html"):
+        status, apresentacao = anon.req("GET", "/")
+        checa("apresentação pública aponta para o login", status == 200 and 'href="/acesso.html"' in apresentacao, True)
+        for caminho in ("/index.html", "/acesso.html"):
             status, pagina_ux = anon.req("GET", caminho)
             checa("HTML do prototipo em " + caminho, (status, pagina_ux.replace("\r\n", "\n")) == (200, html_ux), True)
         for recurso in ("/css/plataforma.css", "/css/integracao.css", "/js/plataforma.js", "/js/vistas.js", "/js/api.js"):
