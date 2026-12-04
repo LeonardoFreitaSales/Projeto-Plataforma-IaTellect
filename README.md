@@ -110,6 +110,10 @@ O [changelog](CHANGELOG.md) registra o histórico do projeto. Para recuperar o a
 
 O servidor usa módulos da biblioteca padrão do Python, incluindo `sqlite3`; não é necessário instalar um servidor de banco de dados separado.
 
+## Acesso online
+
+[Abra a plataforma](https://iatellect.vercel.app/) ou consulte o [guia de deploy](docs/tecnica/deploy-vercel.md).
+
 ## Como executar localmente
 
 [Guia para abrir a main e o piloto de testes no Windows (TXT)](docs/tecnica/como-acessar-piloto-e-main.txt)

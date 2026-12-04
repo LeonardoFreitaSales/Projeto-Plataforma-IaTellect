@@ -53,3 +53,5 @@ desktop.ini
 /output/
 /data/*
 !/data/.gitkeep
+.vercel
+.env*

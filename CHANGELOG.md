@@ -222,3 +222,5 @@ As mudanças entraram na `main` pelo [PR #11](https://github.com/LeonardoFreitaS
 - As abas de acesso e matrícula passam a aceitar cliques depois que o módulo de autenticação registra as ações, inclusive ao entrar pela apresentação.
 
 - Removido o campo Fonte das políticas, do cadastro, da edição, das consultas da Lia, do acompanhamento e da apresentação. Políticas antigas continuam acessíveis.
+
+- Preparada a demonstração Vercel com backend Python, banco Turso separado, cookie HTTPS e Groq desligada. O servidor do notebook continua usando seu banco local.
