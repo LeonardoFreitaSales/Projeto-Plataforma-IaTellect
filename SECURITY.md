@@ -1,5 +1,7 @@
 # Segurança do IaTellect
 
+A equipe do IaTellect responde pela plataforma. As orientações ao usuário estão em [Termos de Uso e Segurança](frontend/termos.html).
+
 ## Comunicar um problema
 
 Em uma instalação local, contate o responsável que forneceu o acesso por um canal privado. Informe a versão, a funcionalidade e o impacto observado usando dados fictícios. A equipe deve definir e divulgar um contato institucional antes do piloto.

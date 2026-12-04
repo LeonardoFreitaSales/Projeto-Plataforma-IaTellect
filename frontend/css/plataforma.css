@@ -884,3 +884,9 @@ tbody tr:hover { background: #fbfcfe; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.sidebar-footer .legal-links { margin-top: .8rem; }
+.legal-links summary { cursor: pointer; font-weight: 600; }
+.legal-links summary .icon { vertical-align: middle; }
+.sidebar-footer .legal-links a { display: block; padding: .4rem 0; color: inherit; text-decoration: underline; }
+.legal-links :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

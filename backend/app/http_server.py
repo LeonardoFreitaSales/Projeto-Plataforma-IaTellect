@@ -12,6 +12,7 @@ from app.utils import HTTPError
 
 STATIC_FILES = {path: FRONTEND_DIR / "index.html" for path in ("/index.html", "/acesso.html")}
 STATIC_FILES["/"] = FRONTEND_DIR / "apresentacao.html"
+STATIC_FILES.update({"/" + nome: FRONTEND_DIR / nome for nome in ("privacidade.html", "termos.html")})
 PUBLIC_DIRS = {"css", "js", "img"}
 
 
