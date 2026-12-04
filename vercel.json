@@ -1,0 +1,14 @@
+{
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "{backend/app/**,backend/sql/schema.sql,frontend/**}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index"
+    }
+  ],
+  "outputDirectory": "public"
+}

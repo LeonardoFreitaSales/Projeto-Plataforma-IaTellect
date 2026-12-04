@@ -569,6 +569,11 @@ def main():
         checa("reutilizar nome não transfere o histórico", ve_evento(pb), False)
 
         checa("admin exclui turma", adm.req("DELETE", f"/api/turmas/{t['id']}")[0], 200)
+        _, nova = adm.req("POST", "/api/turmas", {"name": "Nova turma"})
+        rota = "/api/turmas/" + nova["id"] + "/enrollments"
+        checa("aluno solicita nova matrícula", al2.req("POST", rota, {})[0], 201)
+        checa("pedido duplicado bloqueado", al2.req("POST", rota, {})[0], 409)
+        checa("perfil administrativo não solicita matrícula", adm.req("POST", rota, {})[0], 403)
         con = sqlite3.connect(Path(tmp) / "Banco de Dados SQLite.db")
         checa("exclusao remove matriculas da turma", con.execute("SELECT COUNT(*) FROM matriculas WHERE turmaId=?", (t["id"],)).fetchone()[0], 0)
         checa("exclusao preserva conta do aluno", con.execute("SELECT COUNT(*) FROM users WHERE id='aluno-antigo'").fetchone()[0], 1)

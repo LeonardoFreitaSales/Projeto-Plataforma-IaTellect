@@ -227,3 +227,5 @@ As mudanças entraram na `main` pelo [PR #11](https://github.com/LeonardoFreitaS
 
 - O rodapé do menu do painel oferece acesso por teclado aos Termos de Uso e Segurança e ao Aviso de Privacidade.
 - Reserva espaço no menu lateral para acessar Termos e privacidade junto ao controle de acessibilidade.
+
+- Permite ao aluno sem turma solicitar matrícula após o login e acompanhar a aprovação. Inclui a configuração da publicação Vercel/Turso.

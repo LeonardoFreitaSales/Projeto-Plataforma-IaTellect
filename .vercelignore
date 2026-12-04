@@ -1,0 +1,9 @@
+data/
+archive/
+docs/
+.github/
+backend/tests/
+**/__pycache__/
+**/*.db
+**/*.sqlcipher
+.env*
