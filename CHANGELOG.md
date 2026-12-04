@@ -229,3 +229,4 @@ As mudanças entraram na `main` pelo [PR #11](https://github.com/LeonardoFreitaS
 - Reserva espaço no menu lateral para acessar Termos e privacidade junto ao controle de acessibilidade.
 
 - Permite ao aluno sem turma solicitar matrícula após o login e acompanhar a aprovação. Inclui a configuração da publicação Vercel/Turso.
+- O teste de navegador agora confirma a tela de aprovação pendente após o login do aluno.
