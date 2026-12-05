@@ -283,3 +283,10 @@ body:has(#app-shell:not([hidden])) .accessibility-menu {
   left: auto;
   right: calc(16px + env(safe-area-inset-right, 0px));
 }
+
+html[data-theme="escuro"] tbody tr:hover,
+html[data-theme="escuro"] .assistant-limit {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+html[data-theme="escuro"] .assistant-limit { border-color: var(--line); }

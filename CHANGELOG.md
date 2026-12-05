@@ -230,3 +230,5 @@ As mudanças entraram na `main` pelo [PR #11](https://github.com/LeonardoFreitaS
 
 - Permite ao aluno sem turma solicitar matrícula após o login e acompanhar a aprovação. Inclui a configuração da publicação Vercel/Turso.
 - O teste de navegador agora confirma a tela de aprovação pendente após o login do aluno.
+
+- Define o tema claro no primeiro acesso, preserva a escolha manual e corrige o contraste das linhas de tabela e do aviso da Lia no tema escuro.

@@ -50,11 +50,14 @@ test("matrícula pendente, aprovação pelo professor e consulta à política", 
   }
   const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || undefined });
   t.after(() => browser.close());
-  const aluno = await browser.newPage();
+  const aluno = await browser.newPage({ colorScheme: "dark" });
   const docente = await browser.newPage();
   await aluno.goto(origem);
   await aluno.getByRole("heading", { level: 1, name: /Uso de IA/ }).waitFor();
   await aluno.getByRole("link", { name: "Entrar", exact: true }).click();
+  await aluno.locator("#register-tab").waitFor();
+  await aluno.locator("html[data-theme]").waitFor();
+  assert.equal(await aluno.locator("html").getAttribute("data-theme"), "claro");
   await aluno.locator("#register-tab").click();
   await aluno.locator("#register-name").fill(estudante);
   await aluno.locator("#register-class").selectOption({ label: "Turma piloto" });
