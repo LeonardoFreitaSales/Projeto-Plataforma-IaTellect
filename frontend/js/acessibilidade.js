@@ -3,10 +3,8 @@
     accessibilityMenu = document.querySelector("#accessibility-menu"),
     accessibilityStatus = document.querySelector("#accessibility-status");
   const accessibilityStorageKey = "painel-acessibilidade";
-  const colorScheme = window.matchMedia("(prefers-color-scheme: dark)"),
-    motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)"),
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)"),
     aModes = ["normal", "medio", "grande"];
-  const systemTheme = () => (colorScheme.matches ? "escuro" : "claro");
   const defaultAccessibility = () => ({
     theme: null,
     font: "normal",
@@ -43,7 +41,7 @@
   function syncAccessibilityControls() {
     const root = document.documentElement,
       p = accessibilityPreferences,
-      theme = p.theme || systemTheme(),
+      theme = p.theme || "claro",
       motion = effectiveMotion();
     root.dataset.theme = theme;
     root.dataset.font = p.font;
@@ -146,16 +144,9 @@
     }
   });
   const onSystemChange = () => {
-    if (
-      !accessibilityPreferences.theme ||
-      accessibilityPreferences.motion === null
-    )
-      syncAccessibilityControls();
+    if (accessibilityPreferences.motion === null) syncAccessibilityControls();
   };
-  [colorScheme, motionQuery].forEach((q) =>
-    q.addEventListener
-      ? q.addEventListener("change", onSystemChange)
-      : q.addListener && q.addListener(onSystemChange),
-  );
+  if (motionQuery.addEventListener) motionQuery.addEventListener("change", onSystemChange);
+  else if (motionQuery.addListener) motionQuery.addListener(onSystemChange);
   syncAccessibilityControls();
 })();
