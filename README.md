@@ -263,19 +263,6 @@ No desktop, você pode recolher o menu ou ajustar sua largura arrastando a borda
   <img src="docs/identidade-visual/assets/readme/divider.svg" alt="Separador visual entre as seções do README" width="1200">
 </p>
 
-## Próximos passos recomendados
-
-1. Validar os fluxos de cadastro e recuperação de acesso com estudantes e professores.
-
-1. Definir e documentar regras de privacidade, retenção e descarte das respostas e anotações.
-
-1. Revisar configuração de segredos, HTTPS, sessões e implantação antes de qualquer acesso externo.
-
-1. Planejar hospedagem com armazenamento persistente, backups e testes de restauração.
-
-1. Ampliar testes de segurança, acessibilidade, usabilidade e implantação.
-
-1. Atualizar o backlog para refletir as implementações e pendências reais.
 
 ## Licença
 
