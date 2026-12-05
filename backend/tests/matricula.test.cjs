@@ -55,6 +55,8 @@ test("matrícula pendente, aprovação pelo professor e consulta à política", 
   await aluno.goto(origem);
   await aluno.getByRole("heading", { level: 1, name: /Uso de IA/ }).waitFor();
   await aluno.getByRole("link", { name: "Entrar", exact: true }).click();
+  await aluno.locator("#register-tab").waitFor();
+  await aluno.locator("html[data-theme]").waitFor();
   assert.equal(await aluno.locator("html").getAttribute("data-theme"), "claro");
   await aluno.locator("#register-tab").click();
   await aluno.locator("#register-name").fill(estudante);
