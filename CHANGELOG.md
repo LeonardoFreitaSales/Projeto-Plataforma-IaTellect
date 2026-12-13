@@ -236,3 +236,7 @@ As mudanças entraram na `main` pelo [PR #11](https://github.com/LeonardoFreitaS
 ## 13/12/2026 — Apresentação pública
 
 Versiona a landing page com o comparativo corrigido, restringe a publicação na Vercel à página estática e atualiza o README para executar a plataforma a partir da main.
+
+### Divulgação no LinkedIn
+
+Removidos os dois botões de demonstração da landing pública. A navegação apresenta o projeto e direciona ao repositório.
