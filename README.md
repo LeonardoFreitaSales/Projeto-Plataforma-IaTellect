@@ -23,11 +23,9 @@
 
 Protótipo de uma plataforma para organizar e consultar políticas acadêmicas sobre o uso de inteligência artificial (IA) em atividades de disciplinas. O sistema permite registrar regras por atividade e apoiar a comunicação entre administração, docentes e estudantes.
 
-> [!WARNING]
-> **Status:** projeto experimental/em desenvolvimento. Não foi comprovada publicação institucional. Não utilize com dados reais de estudantes nem disponibilize publicamente como serviço sem revisar autenticação, privacidade, segurança, hospedagem e backups.
+**[Visite a apresentação pública do IaTellect](https://iatellect.vercel.app/)** para conhecer as regras por atividade e os perfis da plataforma. O site publica a [landing page](public/index.html). Para experimentar o login, o painel e a API com dados fictícios, siga as [instruções de execução local](#como-executar-localmente).
 
-> [!NOTE]
-> Este é um protótipo demonstrativo. Seus resultados ainda precisam ser avaliados em testes com usuários.
+O projeto é um protótipo acadêmico da CESAR School. Em uma sessão de uso em 2 de dezembro, um estudante entrou em uma turma e uma professora ajustou uma disciplina e criou políticas.
 
 ## Navegação rápida
 
@@ -114,14 +112,14 @@ O servidor usa módulos da biblioteca padrão do Python, incluindo `sqlite3`; n�
 
 [Guia para abrir a main e o piloto de testes no Windows (TXT)](docs/tecnica/como-acessar-piloto-e-main.txt)
 
-Para experimentar em um computador novo, instale Git e Python 3.12 e abra o PowerShell na pasta onde deseja guardar o projeto. Para testar o PR #26 enquanto está em revisão:
+Para experimentar em um computador novo, instale Git e Python 3.12 e abra o PowerShell na pasta onde deseja guardar o projeto. Clone a versão principal:
 
 ```powershell
-git clone --branch fix/credencial-groq-windows https://github.com/LeonardoFreitaSales/Projeto-Plataforma-IaTellect.git
+git clone https://github.com/LeonardoFreitaSales/Projeto-Plataforma-IaTellect.git
 cd Projeto-Plataforma-IaTellect
 ```
 
-Após o merge, use o mesmo comando de clone sem a opção `--branch fix/credencial-groq-windows`. Cada colega terá sua própria instalação SQLite. Para a demonstração, use dados fictícios. O acesso local funciona sem chave da Groq. Na primeira execução, entre com o usuário `admin` e a senha que você escolher no terminal. Mantenha o terminal aberto enquanto usa o navegador.
+Cada colega terá sua própria instalação SQLite. Para a demonstração, use dados fictícios. O acesso local funciona sem chave da Groq. Na primeira execução, entre com o usuário `admin` e a senha que você escolher no terminal. Mantenha o terminal aberto enquanto usa o navegador.
 
 No Windows, a partir da raiz do repositório:
 
