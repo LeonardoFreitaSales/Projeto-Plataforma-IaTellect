@@ -1,14 +1,8 @@
 {
-  "functions": {
-    "api/index.py": {
-      "includeFiles": "{backend/app/**,backend/sql/schema.sql,frontend/**}"
-    }
-  },
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/api/index"
-    }
+  "builds": [
+    { "src": "public/index.html", "use": "@vercel/static" }
   ],
-  "outputDirectory": "public"
+  "routes": [
+    { "src": "/(?:index\\.html)?", "dest": "/public/index.html" }
+  ]
 }

@@ -232,3 +232,7 @@ As mudanças entraram na `main` pelo [PR #11](https://github.com/LeonardoFreitaS
 - O teste de navegador agora confirma a tela de aprovação pendente após o login do aluno.
 
 - Define o tema claro no primeiro acesso, preserva a escolha manual e corrige o contraste das linhas de tabela e do aviso da Lia no tema escuro.
+
+## 13/12/2026 — Apresentação pública
+
+Versiona a landing page com o comparativo corrigido, restringe a publicação na Vercel à página estática e atualiza o README para executar a plataforma a partir da main.
